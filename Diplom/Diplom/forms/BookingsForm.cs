@@ -41,5 +41,13 @@ namespace Diplom.Forms
             dgvBookings.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             lblStatus.Text = $"Всего бронирований: {DataStore.Bookings.Count}";
         }
+
+        private void LoadRoomsCombo()
+        {
+            cmbRoomId.DataSource = null;
+            cmbRoomId.DisplayMember = "RoomNumber";
+            cmbRoomId.ValueMember = "RoomId";
+            cmbRoomId.DataSource = DataStore.Rooms.ToList();
+        }
     }
 }
