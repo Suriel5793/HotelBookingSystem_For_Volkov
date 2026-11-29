@@ -73,5 +73,31 @@ namespace Diplom.Forms
             _currentEditId = -1;
             SetEditMode(true);
         }
+
+        private void BtnEdit_Click(object sender, EventArgs e)
+        {
+            if (dgvBookings.CurrentRow == null)
+            {
+                MessageBox.Show("Выберите бронирование для редактирования", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var selectedBooking = GetSelectedBooking();
+            if (selectedBooking == null) return;
+
+            cmbRoomId.SelectedValue = selectedBooking.RoomId;
+            dtpCheckIn.Value = selectedBooking.CheckInDate;
+            dtpCheckOut.Value = selectedBooking.CheckOutDate;
+            numGuestCount.Value = selectedBooking.GuestCount;
+            txtCustomerPhone.Text = selectedBooking.CustomerPhone;
+            txtCustomerEmail.Text = selectedBooking.CustomerEmail;
+            cmbBookingSource.SelectedItem = selectedBooking.BookingSource;
+            cmbBookingStatus.SelectedItem = selectedBooking.Status;
+            txtNotes.Text = selectedBooking.Notes;
+
+            _isEditing = true;
+            _currentEditId = selectedBooking.BookingId;
+            SetEditMode(true);
+        }
     }
 }
