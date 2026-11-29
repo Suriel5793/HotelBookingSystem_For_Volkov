@@ -193,5 +193,18 @@ namespace Diplom.Forms
         {
             CancelEdit();
         }
+
+        private void BtnDelete_Click(object sender, EventArgs e)
+        {
+            var selectedBooking = GetSelectedBooking();
+            if (selectedBooking == null) return;
+
+            if (MessageBox.Show($"Удалить бронирование #{selectedBooking.BookingId}?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                _db.DeleteBooking(selectedBooking.BookingId);
+                DataStore.Bookings.RemoveAll(b => b.BookingId == selectedBooking.BookingId);
+                LoadData();
+            }
+        }
     }
 }
