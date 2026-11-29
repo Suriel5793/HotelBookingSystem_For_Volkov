@@ -277,5 +277,11 @@ namespace Diplom.Forms
         {
             this.Close();
         }
+
+        private void BookingsForm_Load(object sender, EventArgs e)
+        {
+            cmbBookingSource.SelectedIndex = 0;
+            cmbBookingStatus.SelectedIndex = 0;
+        }
     }
 }
