@@ -49,5 +49,10 @@ namespace Diplom.Forms
             cmbRoomId.ValueMember = "RoomId";
             cmbRoomId.DataSource = DataStore.Rooms.ToList();
         }
+
+        private string GetRoomNumber(int roomId)
+        {
+            return DataStore.Rooms.FirstOrDefault(r => r.RoomId == roomId)?.RoomNumber ?? "—";
+        }
     }
 }
