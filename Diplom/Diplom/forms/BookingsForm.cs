@@ -206,5 +206,28 @@ namespace Diplom.Forms
                 LoadData();
             }
         }
+
+        private void BtnCancelBooking_Click(object sender, EventArgs e)
+        {
+            var selectedBooking = GetSelectedBooking();
+            if (selectedBooking == null)
+            {
+                MessageBox.Show("Выберите бронирование для отмены", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (selectedBooking.Status == "отменено")
+            {
+                MessageBox.Show("Бронирование уже отменено", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show($"Отменить бронирование #{selectedBooking.BookingId}?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                selectedBooking.Status = "отменено";
+                _db.UpdateBooking(selectedBooking);
+                LoadData();
+            }
+        }
     }
 }
