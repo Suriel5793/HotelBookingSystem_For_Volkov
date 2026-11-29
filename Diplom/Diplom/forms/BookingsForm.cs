@@ -267,5 +267,10 @@ namespace Diplom.Forms
                 _currentEditId = -1;
             }
         }
+
+        private void CancelEdit()
+        {
+            SetEditMode(false);
+        }
     }
 }
