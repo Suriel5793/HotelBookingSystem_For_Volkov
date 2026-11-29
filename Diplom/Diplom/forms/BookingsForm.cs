@@ -59,5 +59,19 @@ namespace Diplom.Forms
         {
             return DataStore.Rooms.FirstOrDefault(r => r.RoomId == roomId)?.Category ?? "—";
         }
+
+        private void BtnAdd_Click(object sender, EventArgs e)
+        {
+            if (DataStore.Rooms.Count == 0)
+            {
+                MessageBox.Show("Сначала добавьте номера в справочник", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            ClearFields();
+            _isEditing = false;
+            _currentEditId = -1;
+            SetEditMode(true);
+        }
     }
 }
