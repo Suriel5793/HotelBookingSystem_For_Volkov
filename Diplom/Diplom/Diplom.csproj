@@ -102,6 +102,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\BookingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\BookingsForm.Designer.cs">
+      <DependentUpon>BookingsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\RoomsForm.cs">
       <SubType>Form</SubType>
     </Compile>
