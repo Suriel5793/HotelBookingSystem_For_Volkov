@@ -236,5 +236,18 @@ namespace Diplom.Forms
             int bookingId = (int)dgvBookings.CurrentRow.Cells[0].Value;
             return DataStore.Bookings.FirstOrDefault(b => b.BookingId == bookingId);
         }
+
+        private void ClearFields()
+        {
+            cmbRoomId.SelectedIndex = -1;
+            dtpCheckIn.Value = DateTime.Now.Date;
+            dtpCheckOut.Value = DateTime.Now.Date.AddDays(1);
+            numGuestCount.Value = 1;
+            txtCustomerPhone.Clear();
+            txtCustomerEmail.Clear();
+            txtNotes.Clear();
+            cmbBookingSource.SelectedIndex = 0;
+            cmbBookingStatus.SelectedIndex = 0;
+        }
     }
 }
