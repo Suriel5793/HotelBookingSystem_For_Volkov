@@ -249,5 +249,23 @@ namespace Diplom.Forms
             cmbBookingSource.SelectedIndex = 0;
             cmbBookingStatus.SelectedIndex = 0;
         }
+
+        private void SetEditMode(bool enable)
+        {
+            grpEdit.Enabled = enable;
+            btnSave.Enabled = enable;
+            btnCancel.Enabled = enable;
+            btnAdd.Enabled = !enable;
+            btnEdit.Enabled = !enable;
+            btnDelete.Enabled = !enable;
+            btnCancelBooking.Enabled = !enable;
+
+            if (!enable)
+            {
+                ClearFields();
+                _isEditing = false;
+                _currentEditId = -1;
+            }
+        }
     }
 }
