@@ -99,5 +99,94 @@ namespace Diplom.Forms
             _currentEditId = selectedBooking.BookingId;
             SetEditMode(true);
         }
+
+        private void BtnSave_Click(object sender, EventArgs e)
+        {
+            if (cmbRoomId.SelectedItem == null)
+            {
+                MessageBox.Show("Выберите номер", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int roomId = (int)cmbRoomId.SelectedValue;
+            DateTime checkIn = dtpCheckIn.Value.Date;
+            DateTime checkOut = dtpCheckOut.Value.Date;
+            int guestCount = (int)numGuestCount.Value;
+            string customerPhone = txtCustomerPhone.Text;
+            string customerEmail = txtCustomerEmail.Text;
+            string bookingSource = cmbBookingSource.SelectedItem?.ToString() ?? "Сайт отеля";
+            string status = cmbBookingStatus.SelectedItem?.ToString() ?? "подтверждено";
+            string notes = txtNotes.Text;
+
+            if (checkOut <= checkIn)
+            {
+                MessageBox.Show("Дата выезда должна быть позже даты заезда", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            bool hasConflict = DataStore.Bookings.Any(b =>
+                b.RoomId == roomId &&
+                b.BookingId != _currentEditId &&
+                b.Status != "отменено" &&
+                ((checkIn >= b.CheckInDate && checkIn < b.CheckOutDate) ||
+                 (checkOut > b.CheckInDate && checkOut <= b.CheckOutDate) ||
+                 (checkIn <= b.CheckInDate && checkOut >= b.CheckOutDate)));
+
+            if (hasConflict)
+            {
+                MessageBox.Show("Номер уже забронирован на выбранные даты", "Конфликт дат", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var room = DataStore.Rooms.FirstOrDefault(r => r.RoomId == roomId);
+            int nights = (checkOut - checkIn).Days;
+            decimal totalPrice = nights * (room?.BasePricePerNight ?? 0);
+
+            if (_isEditing)
+            {
+                var booking = DataStore.Bookings.FirstOrDefault(b => b.BookingId == _currentEditId);
+                if (booking != null)
+                {
+                    booking.RoomId = roomId;
+                    booking.CheckInDate = checkIn;
+                    booking.CheckOutDate = checkOut;
+                    booking.GuestCount = guestCount;
+                    booking.TotalPrice = totalPrice;
+                    booking.BookingSource = bookingSource;
+                    booking.Status = status;
+                    booking.CustomerPhone = customerPhone;
+                    booking.CustomerEmail = customerEmail;
+                    booking.Notes = notes;
+                    _db.UpdateBooking(booking);
+                    MessageBox.Show("Бронирование успешно обновлено", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            else
+            {
+                var newBooking = new Booking
+                {
+                    RoomId = roomId,
+                    CheckInDate = checkIn,
+                    CheckOutDate = checkOut,
+                    GuestCount = guestCount,
+                    TotalPrice = totalPrice,
+                    BookingSource = bookingSource,
+                    Status = status,
+                    CustomerPhone = customerPhone,
+                    CustomerEmail = customerEmail,
+                    Notes = notes
+                };
+
+                int newId = _db.AddBookingAndGetId(newBooking);
+                newBooking.BookingId = newId;
+                DataStore.Bookings.Add(newBooking);
+
+                if (newId >= DataStore.NextBookingId) DataStore.NextBookingId = newId + 1;
+                MessageBox.Show("Бронирование успешно добавлено", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+            LoadData();
+            CancelEdit();
+        }
     }
 }
