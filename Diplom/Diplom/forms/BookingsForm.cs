@@ -229,5 +229,12 @@ namespace Diplom.Forms
                 LoadData();
             }
         }
+
+        private Booking GetSelectedBooking()
+        {
+            if (dgvBookings.CurrentRow == null) return null;
+            int bookingId = (int)dgvBookings.CurrentRow.Cells[0].Value;
+            return DataStore.Bookings.FirstOrDefault(b => b.BookingId == bookingId);
+        }
     }
 }
