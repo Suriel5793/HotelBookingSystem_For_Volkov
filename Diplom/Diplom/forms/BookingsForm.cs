@@ -54,5 +54,10 @@ namespace Diplom.Forms
         {
             return DataStore.Rooms.FirstOrDefault(r => r.RoomId == roomId)?.RoomNumber ?? "—";
         }
+
+        private string GetRoomCategory(int roomId)
+        {
+            return DataStore.Rooms.FirstOrDefault(r => r.RoomId == roomId)?.Category ?? "—";
+        }
     }
 }
