@@ -68,5 +68,11 @@ namespace Diplom.Forms
             lblRhoValue.Text = "—"; lblStabilityValue.Text = "—"; lblP0Value.Text = "—"; lblLValue.Text = "—"; lblWValue.Text = "—"; lblLqValue.Text = "—"; lblWqValue.Text = "—"; lblPRejectValue.Text = "—";
             txtLambda.Focus();
         }
+
+        private void BtnHelp_Click(object sender, EventArgs e)
+        {
+            var helpForm = new HelpForm();
+            helpForm.ShowDialog();
+        }
     }
 }
