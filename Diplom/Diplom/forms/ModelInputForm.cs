@@ -37,5 +37,29 @@ namespace Diplom.Forms
                 MessageBox.Show($"Ошибка при расчёте: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void DisplayResults(QueueModel result)
+        {
+            var invariant = System.Globalization.CultureInfo.InvariantCulture;
+            lblRhoValue.Text = result.Rho.ToString("0.0000", invariant);
+
+            if (!result.IsStable)
+            {
+                lblStabilityValue.Text = "⚠️ НЕСТАБИЛЬНА";
+                lblStabilityValue.ForeColor = System.Drawing.Color.FromArgb(220, 20, 60);
+                lblP0Value.Text = "—"; lblLValue.Text = "—"; lblWValue.Text = "—"; lblLqValue.Text = "—"; lblWqValue.Text = "—"; lblPRejectValue.Text = "—";
+                return;
+            }
+
+            lblStabilityValue.Text = "✅ СТАБИЛЬНА";
+            lblStabilityValue.ForeColor = System.Drawing.Color.FromArgb(34, 139, 34);
+
+            lblP0Value.Text = result.P0.ToString();
+            lblLValue.Text = result.L.ToString("0.00", invariant);
+            lblWValue.Text = $"{result.W.ToString("0.00", invariant)} дн. ({(result.W * 24).ToString("0.0", invariant)} ч.)";
+            lblLqValue.Text = result.Lq.ToString("0.00", invariant);
+            lblWqValue.Text = $"{result.Wq.ToString("0.00", invariant)} дн. ({(result.Wq * 24).ToString("0.0", invariant)} ч.)";
+            lblPRejectValue.Text = (result.P_reject * 100).ToString("0.00", invariant) + "%";
+        }
     }
 }
