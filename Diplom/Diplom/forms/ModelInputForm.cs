@@ -61,5 +61,12 @@ namespace Diplom.Forms
             lblWqValue.Text = $"{result.Wq.ToString("0.00", invariant)} дн. ({(result.Wq * 24).ToString("0.0", invariant)} ч.)";
             lblPRejectValue.Text = (result.P_reject * 100).ToString("0.00", invariant) + "%";
         }
+
+        private void BtnClear_Click(object sender, EventArgs e)
+        {
+            txtLambda.Clear(); txtMu.Clear(); txtC.Clear();
+            lblRhoValue.Text = "—"; lblStabilityValue.Text = "—"; lblP0Value.Text = "—"; lblLValue.Text = "—"; lblWValue.Text = "—"; lblLqValue.Text = "—"; lblWqValue.Text = "—"; lblPRejectValue.Text = "—";
+            txtLambda.Focus();
+        }
     }
 }
