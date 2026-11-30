@@ -74,5 +74,10 @@ namespace Diplom.Forms
             var helpForm = new HelpForm();
             helpForm.ShowDialog();
         }
+
+        private void BtnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
