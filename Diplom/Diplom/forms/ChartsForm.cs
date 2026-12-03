@@ -55,5 +55,32 @@ namespace Diplom.Forms
             PlotWvsLambda();
             PlotProfitVsC();
         }
+
+        private void PlotLvsC()
+        {
+            int minStableC = (int)Math.Ceiling(_realLambda / _realMu) + 1;
+            int startC = Math.Max(1, minStableC - 10);
+            int endC = minStableC + 50;
+
+            var model = new PlotModel { Title = "Среднее число заявок (L) в зависимости от количества номеров", Background = OxyColor.FromRgb(253, 245, 230) };
+            var series = new LineSeries { Title = "L(c)", MarkerType = MarkerType.Circle, MarkerSize = 4, MarkerFill = OxyColor.FromRgb(139, 69, 19), StrokeThickness = 3, Color = OxyColor.FromRgb(139, 69, 19), InterpolationAlgorithm = InterpolationAlgorithms.CanonicalSpline };
+
+            for (int c = startC; c <= endC; c++)
+            {
+                double rho = _realLambda / (c * _realMu);
+                if (rho >= 1) continue;
+                var input = new QueueModel { Lambda = _realLambda, Mu = _realMu, C = c };
+                var result = _calculator.Calculate(input);
+                series.Points.Add(new DataPoint(c, result.L));
+            }
+            model.Series.Add(series);
+
+            var currentLine = new LineAnnotation { Type = LineAnnotationType.Vertical, X = _realC, Color = OxyColors.IndianRed, LineStyle = LineStyle.Dash, StrokeThickness = 2, Text = $"Текущее c = {_realC}", TextHorizontalAlignment = OxyPlot.HorizontalAlignment.Right };
+            model.Annotations.Add(currentLine);
+
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Bottom, Title = "Количество номеров (c)", Minimum = startC, Maximum = endC });
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Title = "Среднее число заявок (L)", Minimum = 0 });
+            plotLvsC.Model = model;
+        }
     }
 }
