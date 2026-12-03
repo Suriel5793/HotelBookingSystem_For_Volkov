@@ -58,5 +58,35 @@ namespace Diplom.Forms
             _factorsImpact = _db.GetFactorsImpact(DateTime.Now.AddDays(7));
             _adjustedLambda = _realLambda * _factorsImpact;
         }
+
+        private void LoadForecast()
+        {
+            lblCurrentParams.Text = $"λ = {_adjustedLambda:F2} (факторы: {_factorsImpact:F2}×, отмены: {_cancelRate * 100:F1}%, сезон: {_seasonalityImpact:F2}×), μ = {_realMu:F2}, c = {_realC}";
+
+            var input = new QueueModel { Lambda = _adjustedLambda, Mu = _realMu, C = _realC };
+            var result = _calculator.Calculate(input);
+
+            if (!result.IsStable)
+            {
+                lblForecast.Text = "СИСТЕМА НЕСТАБИЛЬНА!";
+                lblForecast.ForeColor = System.Drawing.Color.FromArgb(220, 20, 60);
+                var recommendations = _recommendationService.GenerateRecommendations(result, _adjustedLambda, _realMu, _realC);
+                lblRecommendations.Text = string.Join("\n", recommendations);
+                lblRevenue.Text = "—";
+                return;
+            }
+
+            double occupancyRate = result.Rho * 100;
+            lblForecast.Text = $"Прогноз загрузки (ρ): {occupancyRate:F1}% (с учётом факторов и отмен)";
+            lblForecast.ForeColor = System.Drawing.Color.FromArgb(34, 139, 34);
+
+            var rooms = _db.GetAllRooms();
+            decimal avgPrice = rooms.Count > 0 ? rooms.Average(r => r.BasePricePerNight) : 4000m;
+            decimal expectedRevenue = _recommendationService.ForecastRevenue(_adjustedLambda, result.P_reject, avgPrice);
+            lblRevenue.Text = $"{expectedRevenue:C0}";
+
+            var recommendationsList = _recommendationService.GenerateRecommendations(result, _adjustedLambda, _realMu, _realC);
+            lblRecommendations.Text = string.Join("\n\n", recommendationsList);
+        }
     }
 }
