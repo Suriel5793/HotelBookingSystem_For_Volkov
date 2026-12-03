@@ -47,5 +47,13 @@ namespace Diplom.Forms
 
             this.Text = $"Аналитика — Графики (λ={_realLambda:F2}, μ={_realMu:F2}, c={_realC})";
         }
+
+        private void LoadCharts()
+        {
+            PlotLvsC();
+            PlotPRejectVsC();
+            PlotWvsLambda();
+            PlotProfitVsC();
+        }
     }
 }
