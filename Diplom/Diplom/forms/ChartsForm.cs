@@ -82,5 +82,32 @@ namespace Diplom.Forms
             model.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Title = "Среднее число заявок (L)", Minimum = 0 });
             plotLvsC.Model = model;
         }
+
+        private void PlotPRejectVsC()
+        {
+            int minStableC = (int)Math.Ceiling(_realLambda / _realMu) + 1;
+            int startC = Math.Max(1, minStableC - 10);
+            int endC = minStableC + 50;
+
+            var model = new PlotModel { Title = "Вероятность отказа (Pотк) в зависимости от количества номеров", Background = OxyColor.FromRgb(253, 245, 230) };
+            var series = new LineSeries { Title = "Pотк(c), %", MarkerType = MarkerType.Circle, MarkerSize = 4, MarkerFill = OxyColor.FromRgb(178, 34, 34), StrokeThickness = 3, Color = OxyColor.FromRgb(178, 34, 34), InterpolationAlgorithm = InterpolationAlgorithms.CanonicalSpline };
+
+            for (int c = startC; c <= endC; c++)
+            {
+                double rho = _realLambda / (c * _realMu);
+                if (rho >= 1) continue;
+                var input = new QueueModel { Lambda = _realLambda, Mu = _realMu, C = c };
+                var result = _calculator.Calculate(input);
+                series.Points.Add(new DataPoint(c, result.P_reject * 100));
+            }
+            model.Series.Add(series);
+
+            model.Annotations.Add(new LineAnnotation { Type = LineAnnotationType.Horizontal, Y = 5, Color = OxyColors.DarkRed, LineStyle = LineStyle.Dot, StrokeThickness = 2, Text = "Допустимый предел 5%", TextHorizontalAlignment = OxyPlot.HorizontalAlignment.Right, TextVerticalAlignment = OxyPlot.VerticalAlignment.Top });
+            model.Annotations.Add(new LineAnnotation { Type = LineAnnotationType.Vertical, X = _realC, Color = OxyColors.IndianRed, LineStyle = LineStyle.Dash, StrokeThickness = 2, Text = $"Текущее c = {_realC}", TextHorizontalAlignment = OxyPlot.HorizontalAlignment.Right });
+
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Bottom, Title = "Количество номеров (c)", Minimum = startC, Maximum = endC });
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Title = "Вероятность отказа (%)", Minimum = 0, Maximum = 100 });
+            plotPRejectVsC.Model = model;
+        }
     }
 }
