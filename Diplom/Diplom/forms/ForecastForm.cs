@@ -119,5 +119,10 @@ namespace Diplom.Forms
             LoadRealData();
             LoadForecast();
         }
+
+        private void BtnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
