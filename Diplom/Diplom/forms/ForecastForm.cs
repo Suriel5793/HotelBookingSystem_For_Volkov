@@ -113,5 +113,11 @@ namespace Diplom.Forms
                 MessageBox.Show("Не удалось найти оптимальное количество номеров.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private void BtnRefresh_Click(object sender, EventArgs e)
+        {
+            LoadRealData();
+            LoadForecast();
+        }
     }
 }
