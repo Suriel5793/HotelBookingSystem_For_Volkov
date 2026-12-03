@@ -88,5 +88,30 @@ namespace Diplom.Forms
             var recommendationsList = _recommendationService.GenerateRecommendations(result, _adjustedLambda, _realMu, _realC);
             lblRecommendations.Text = string.Join("\n\n", recommendationsList);
         }
+
+        private void BtnFindOptimalC_Click(object sender, EventArgs e)
+        {
+            var rooms = _db.GetAllRooms();
+            decimal avgPrice = rooms.Count > 0 ? rooms.Average(r => r.BasePricePerNight) : 4000m;
+            decimal avgCost = rooms.Count > 0 ? rooms.Average(r => r.MaintenanceCost) : 1500m;
+
+            int optimalC = _recommendationService.FindOptimalCByProfit(_adjustedLambda, _realMu, avgPrice, avgCost);
+
+            if (optimalC > 0)
+            {
+                string message = $"Оптимальное количество номеров при Pотк ≤ 5%: {optimalC}\n\n" +
+                                 $"Текущее количество: {_realC}\nСредняя цена: {avgPrice:C0}\nСредние затраты: {avgCost:C0}\n\n";
+
+                if (optimalC > _realC) message += $"Рекомендуется добавить {optimalC - _realC} номеров";
+                else if (optimalC < _realC) message += $"Количество номеров можно уменьшить на {_realC - optimalC}";
+                else message += $"Текущее количество оптимально";
+
+                MessageBox.Show(message, "Рекомендация по количеству номеров", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Не удалось найти оптимальное количество номеров.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
     }
 }
