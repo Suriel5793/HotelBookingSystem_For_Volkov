@@ -36,5 +36,27 @@ namespace Diplom.Forms
             LoadRealData();
             LoadForecast();
         }
+
+        private void LoadRealData()
+        {
+            _realLambda = _db.CalculateRealLambda();
+            if (_realLambda <= 0) _realLambda = 5.87;
+
+            _realMu = _db.CalculateRealMu();
+            if (_realMu <= 0) _realMu = 0.5;
+
+            _realC = _db.GetRealRoomCount();
+            if (_realC <= 0) _realC = 10;
+
+            _cancelRate = _db.CalculateCancellationRate();
+            _realLambda = _realLambda * (1 - _cancelRate);
+
+            int currentMonth = DateTime.Now.Month;
+            _seasonalityImpact = _seasonality.ContainsKey(currentMonth) ? _seasonality[currentMonth] : 1.0;
+            _realLambda = _realLambda * _seasonalityImpact;
+
+            _factorsImpact = _db.GetFactorsImpact(DateTime.Now.AddDays(7));
+            _adjustedLambda = _realLambda * _factorsImpact;
+        }
     }
 }
