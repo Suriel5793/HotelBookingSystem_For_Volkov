@@ -109,5 +109,38 @@ namespace Diplom.Forms
             model.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Title = "Вероятность отказа (%)", Minimum = 0, Maximum = 100 });
             plotPRejectVsC.Model = model;
         }
+
+        private void PlotWvsLambda()
+        {
+            var model = new PlotModel { Title = "Среднее время в системе (W) в зависимости от спроса", Background = OxyColor.FromRgb(253, 245, 230) };
+            var series = new LineSeries { Title = "W(λ), часы", MarkerType = MarkerType.Circle, MarkerSize = 3, MarkerFill = OxyColor.FromRgb(85, 107, 47), StrokeThickness = 3, Color = OxyColor.FromRgb(85, 107, 47) };
+
+            double limitLambda = _realC * _realMu;
+            double maxLambda = limitLambda * 0.99;
+            double maxCalculatedW = 0;
+
+            for (double lambda = 0.1; lambda <= maxLambda; lambda += 0.1)
+            {
+                var input = new QueueModel { Lambda = lambda, Mu = _realMu, C = _realC };
+                var result = _calculator.Calculate(input);
+                if (!result.IsStable) break;
+                double wHours = result.W * 24;
+                if (wHours > maxCalculatedW) maxCalculatedW = wHours;
+                series.Points.Add(new DataPoint(lambda, wHours));
+            }
+            model.Series.Add(series);
+
+            double axisMax = maxCalculatedW * 1.2;
+            if (axisMax <= 0) axisMax = 100;
+
+            model.Series.Add(new ScatterSeries { Title = "Предел (ρ = 1)", MarkerType = MarkerType.Diamond, MarkerSize = 8, MarkerFill = OxyColors.Crimson, Points = { new ScatterPoint(limitLambda, axisMax) } });
+            model.Annotations.Add(new LineAnnotation { Type = LineAnnotationType.Vertical, X = limitLambda, Color = OxyColors.Crimson, LineStyle = LineStyle.Dot, StrokeThickness = 2 });
+            model.Annotations.Add(new PointAnnotation { X = limitLambda, Y = axisMax, Text = "Предел (ρ = 1)\nДальше перегрузка", Shape = MarkerType.None, TextPosition = new DataPoint(limitLambda * 0.8, axisMax * 0.8), TextColor = OxyColors.DarkRed });
+            model.Annotations.Add(new LineAnnotation { Type = LineAnnotationType.Vertical, X = _realLambda, Color = OxyColors.IndianRed, LineStyle = LineStyle.Dash, StrokeThickness = 2, Text = $"Текущее λ = {_realLambda:F2}", TextHorizontalAlignment = OxyPlot.HorizontalAlignment.Right });
+
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Bottom, Title = "Интенсивность бронирований λ (заявок/день)", Minimum = 0 });
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Title = "Время в системе W (часы)", Minimum = 0, Maximum = axisMax });
+            plotWvsLambda.Model = model;
+        }
     }
 }
