@@ -114,5 +114,29 @@ namespace Diplom.Forms
                 MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void BtnDelete_Click(object sender, EventArgs e)
+        {
+            if (dgvFactors.CurrentRow == null)
+            {
+                MessageBox.Show("Выберите фактор для удаления", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int id = (int)dgvFactors.CurrentRow.Cells["FactorId"].Value;
+
+            if (MessageBox.Show("Удалить выбранный фактор?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                try
+                {
+                    _db.DeleteFactor(id);
+                    LoadData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при удалении: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
 }
