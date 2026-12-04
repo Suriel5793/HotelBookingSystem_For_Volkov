@@ -148,5 +148,14 @@ namespace Diplom.Forms
         {
             this.Close();
         }
+
+        private void ClearFields()
+        {
+            cmbType.SelectedIndex = -1;
+            dtpDate.Value = DateTime.Now;
+            txtValue.Clear();
+            numImpact.Value = 1;
+            txtDescription.Clear();
+        }
     }
 }
