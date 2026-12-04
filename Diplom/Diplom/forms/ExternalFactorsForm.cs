@@ -43,5 +43,13 @@ namespace Diplom.Forms
                 MessageBox.Show($"Ошибка загрузки данных: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void BtnAdd_Click(object sender, EventArgs e)
+        {
+            ClearFields();
+            _isEditing = false;
+            _currentEditId = -1;
+            EnableEditMode(true);
+        }
     }
 }
