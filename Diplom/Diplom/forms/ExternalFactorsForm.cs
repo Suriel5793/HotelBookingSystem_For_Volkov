@@ -76,5 +76,43 @@ namespace Diplom.Forms
                 EnableEditMode(true);
             }
         }
+
+        private void BtnSave_Click(object sender, EventArgs e)
+        {
+            if (cmbType.SelectedItem == null || string.IsNullOrWhiteSpace(txtValue.Text))
+            {
+                MessageBox.Show("Выберите тип и введите значение фактора", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var factor = new ExternalFactor
+            {
+                Type = cmbType.SelectedItem.ToString(),
+                Date = dtpDate.Value.Date,
+                Value = txtValue.Text,
+                ImpactCoefficient = numImpact.Value,
+                Description = txtDescription.Text
+            };
+
+            try
+            {
+                if (_isEditing)
+                {
+                    factor.FactorId = _currentEditId;
+                    _db.UpdateFactor(factor);
+                }
+                else
+                {
+                    _db.AddFactor(factor);
+                }
+
+                LoadData();
+                EnableEditMode(false);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }
