@@ -157,5 +157,22 @@ namespace Diplom.Forms
             numImpact.Value = 1;
             txtDescription.Clear();
         }
+
+        private void EnableEditMode(bool enable)
+        {
+            grpEdit.Enabled = enable;
+            btnSave.Enabled = enable;
+            btnCancel.Enabled = enable;
+            btnAdd.Enabled = !enable;
+            btnEdit.Enabled = !enable;
+            btnDelete.Enabled = !enable;
+
+            if (!enable)
+            {
+                ClearFields();
+                _isEditing = false;
+                _currentEditId = -1;
+            }
+        }
     }
 }
