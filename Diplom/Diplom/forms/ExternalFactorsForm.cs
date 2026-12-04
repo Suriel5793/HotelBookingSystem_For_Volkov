@@ -143,5 +143,10 @@ namespace Diplom.Forms
         {
             EnableEditMode(false);
         }
+
+        private void BtnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
