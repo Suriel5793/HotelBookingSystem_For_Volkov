@@ -51,5 +51,30 @@ namespace Diplom.Forms
             _currentEditId = -1;
             EnableEditMode(true);
         }
+
+        private void BtnEdit_Click(object sender, EventArgs e)
+        {
+            if (dgvFactors.CurrentRow == null)
+            {
+                MessageBox.Show("Выберите фактор для редактирования", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int id = (int)dgvFactors.CurrentRow.Cells["FactorId"].Value;
+            var factor = _db.GetAllFactors().FirstOrDefault(f => f.FactorId == id);
+
+            if (factor != null)
+            {
+                cmbType.SelectedItem = factor.Type;
+                dtpDate.Value = factor.Date;
+                txtValue.Text = factor.Value;
+                numImpact.Value = factor.ImpactCoefficient;
+                txtDescription.Text = factor.Description;
+
+                _isEditing = true;
+                _currentEditId = id;
+                EnableEditMode(true);
+            }
+        }
     }
 }
