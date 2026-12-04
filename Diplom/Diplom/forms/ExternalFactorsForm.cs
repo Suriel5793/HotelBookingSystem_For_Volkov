@@ -138,5 +138,10 @@ namespace Diplom.Forms
                 }
             }
         }
+
+        private void BtnCancel_Click(object sender, EventArgs e)
+        {
+            EnableEditMode(false);
+        }
     }
 }
