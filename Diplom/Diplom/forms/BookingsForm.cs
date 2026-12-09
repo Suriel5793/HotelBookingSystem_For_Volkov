@@ -280,6 +280,7 @@ namespace Diplom.Forms
             btnEdit.Enabled = !enable;
             btnDelete.Enabled = !enable;
             btnCancelBooking.Enabled = !enable;
+            btnExport.Enabled = !enable;
 
             if (!enable)
             {
