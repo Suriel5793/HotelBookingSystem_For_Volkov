@@ -151,6 +151,7 @@ namespace Diplom.Forms
                     room.UpdatedAt = DateTime.Now;
 
                     _db.UpdateRoom(room);
+                    Logger.Log($"Обновлен номер: {room.RoomNumber}. Цена: {room.BasePricePerNight}");
                     MessageBox.Show("Номер успешно обновлён", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
@@ -169,6 +170,7 @@ namespace Diplom.Forms
                 };
 
                 int newId = _db.AddRoomAndGetId(newRoom);
+                Logger.Log($"Добавлен новый номер: {newRoom.RoomNumber}");
                 newRoom.RoomId = newId;
                 DataStore.Rooms.Add(newRoom);
 
@@ -216,6 +218,7 @@ namespace Diplom.Forms
             if (MessageBox.Show($"Удалить номер {selectedRoom.RoomNumber}?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 _db.DeleteRoom(selectedRoom.RoomId);
+                Logger.Log($"Удален номер: {selectedRoom.RoomNumber}");
                 DataStore.Rooms.RemoveAll(r => r.RoomId == selectedRoom.RoomId);
                 LoadData();
             }
