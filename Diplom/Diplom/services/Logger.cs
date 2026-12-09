@@ -1,12 +1,23 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;
 
 namespace Diplom.Services
 {
-    internal class Logger
+    public static class Logger
     {
+        private static readonly string LogFilePath = "log.txt";
+
+        public static void Log(string action)
+        {
+            try
+            {
+                string logMessage = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {action}";
+                File.AppendAllText(LogFilePath, logMessage + Environment.NewLine);
+            }
+            catch
+            {
+                // Если не удалось записать в файл, просто игнорируем (чтобы программа не упала)
+            }
+        }
     }
 }
