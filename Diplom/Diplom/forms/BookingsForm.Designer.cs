@@ -34,6 +34,7 @@
         private System.Windows.Forms.TextBox txtNotes;
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblFormTitle;
+        private System.Windows.Forms.Button btnExport;
 
         protected override void Dispose(bool disposing)
         {
@@ -71,6 +72,7 @@
             this.btnSave = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnCancelBooking = new System.Windows.Forms.Button();
+            this.btnExport = new System.Windows.Forms.Button();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblFormTitle = new System.Windows.Forms.Label();
 
@@ -261,6 +263,15 @@
             this.btnSave.Text = "💾 Сохранить";
             this.btnSave.Click += new System.EventHandler(this.BtnSave_Click);
 
+            // btnExport
+            this.btnExport = new System.Windows.Forms.Button();
+            this.btnExport.BackColor = System.Drawing.Color.FromArgb(210, 180, 140);
+            this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExport.Location = new System.Drawing.Point(820, 229);
+            this.btnExport.Size = new System.Drawing.Size(110, 35);
+            this.btnExport.Text = "📤 Экспорт";
+            this.btnExport.Click += new System.EventHandler(this.BtnExport_Click);
+
             // btnCancel
             this.btnCancel.BackColor = System.Drawing.Color.FromArgb(210, 180, 140);
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -302,6 +313,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.grpEdit);
+            this.Controls.Add(this.btnExport);
             this.Controls.Add(this.btnCancelBooking);
             this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.btnEdit);
