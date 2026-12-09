@@ -120,6 +120,35 @@ namespace Diplom.Forms
             LoadForecast();
         }
 
+        private void BtnExport_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Excel файлы (*.xlsx)|*.xlsx";
+                sfd.FileName = $"Прогноз_{DateTime.Now:yyyy-MM-dd}.xlsx";
+
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        var exportService = new ExcelExportService();
+                        var input = new QueueModel { Lambda = _adjustedLambda, Mu = _realMu, C = _realC };
+                        var result = _calculator.Calculate(input);
+
+                        exportService.ExportForecast(sfd.FileName, _adjustedLambda, _realMu, _realC,
+                            result.Rho, result.P_reject,
+                            _recommendationService.ForecastRevenue(_adjustedLambda, result.P_reject, 4000m),
+                            lblRecommendations.Text);
+
+                        MessageBox.Show("Отчет успешно сохранен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Ошибка экспорта: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
         private void BtnClose_Click(object sender, EventArgs e)
         {
             this.Close();
