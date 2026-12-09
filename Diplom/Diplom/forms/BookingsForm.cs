@@ -158,6 +158,7 @@ namespace Diplom.Forms
                     booking.CustomerEmail = customerEmail;
                     booking.Notes = notes;
                     _db.UpdateBooking(booking);
+                    Logger.Log($"Обновлено бронирование #{booking.BookingId}");
                     MessageBox.Show("Бронирование успешно обновлено", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
@@ -180,6 +181,7 @@ namespace Diplom.Forms
                 int newId = _db.AddBookingAndGetId(newBooking);
                 newBooking.BookingId = newId;
                 DataStore.Bookings.Add(newBooking);
+                Logger.Log($"Создано бронирование #{newBooking.BookingId} для номера {room?.RoomNumber}");
 
                 if (newId >= DataStore.NextBookingId) DataStore.NextBookingId = newId + 1;
                 MessageBox.Show("Бронирование успешно добавлено", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -202,6 +204,7 @@ namespace Diplom.Forms
             if (MessageBox.Show($"Удалить бронирование #{selectedBooking.BookingId}?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 _db.DeleteBooking(selectedBooking.BookingId);
+                Logger.Log($"Удалено бронирование #{selectedBooking.BookingId}");
                 DataStore.Bookings.RemoveAll(b => b.BookingId == selectedBooking.BookingId);
                 LoadData();
             }
@@ -226,6 +229,7 @@ namespace Diplom.Forms
             {
                 selectedBooking.Status = "отменено";
                 _db.UpdateBooking(selectedBooking);
+                Logger.Log($"Отменено бронирование #{selectedBooking.BookingId}");
                 LoadData();
             }
         }
