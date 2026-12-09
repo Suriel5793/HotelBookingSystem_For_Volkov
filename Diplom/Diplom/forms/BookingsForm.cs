@@ -229,7 +229,28 @@ namespace Diplom.Forms
                 LoadData();
             }
         }
+        private void BtnExport_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Excel файлы (*.xlsx)|*.xlsx";
+                sfd.FileName = $"Бронирования_{DateTime.Now:yyyy-MM-dd}.xlsx";
 
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        var exportService = new ExcelExportService();
+                        exportService.ExportBookings(sfd.FileName);
+                        MessageBox.Show("Отчет успешно сохранен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Ошибка экспорта: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
         private Booking GetSelectedBooking()
         {
             if (dgvBookings.CurrentRow == null) return null;
