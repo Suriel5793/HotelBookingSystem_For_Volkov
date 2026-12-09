@@ -18,6 +18,7 @@
         private System.Windows.Forms.GroupBox grpParams;
         private System.Windows.Forms.GroupBox grpForecast;
         private System.Windows.Forms.GroupBox grpRecommendations;
+        private System.Windows.Forms.Button btnExport;
 
         protected override void Dispose(bool disposing)
         {
@@ -142,6 +143,16 @@
             this.btnFindOptimalC.Size = new System.Drawing.Size(276, 35);
             this.btnFindOptimalC.Text = "🔍 Найти оптимальное количество номеров";
             this.btnFindOptimalC.Click += new System.EventHandler(this.BtnFindOptimalC_Click);
+
+            // btnExport
+            this.btnExport = new System.Windows.Forms.Button();
+            this.btnExport.BackColor = System.Drawing.Color.FromArgb(210, 180, 140);
+            this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExport.Location = new System.Drawing.Point(430, 415);
+            this.btnExport.Size = new System.Drawing.Size(150, 35);
+            this.btnExport.Text = "📤 Экспорт отчета";
+            this.btnExport.Click += new System.EventHandler(this.BtnExport_Click);
+            this.Controls.Add(this.btnExport);
 
             // btnRefresh
             this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(210, 180, 140);
