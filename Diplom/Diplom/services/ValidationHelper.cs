@@ -13,5 +13,10 @@ namespace Diplom.Services
         {
             return int.TryParse(input, out result) && result > 0;
         }
+
+        public static bool IsValidPrice(string input, out decimal result)
+        {
+            return decimal.TryParse(input, out result) && result > 0;
+        }
     }
 }
