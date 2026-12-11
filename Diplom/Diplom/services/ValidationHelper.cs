@@ -8,5 +8,10 @@ namespace Diplom.Services
         {
             return double.TryParse(input, out result) && result > 0;
         }
+
+        public static bool IsValidInt(string input, out int result)
+        {
+            return int.TryParse(input, out result) && result > 0;
+        }
     }
 }
