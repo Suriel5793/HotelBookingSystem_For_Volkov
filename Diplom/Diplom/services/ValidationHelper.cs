@@ -33,5 +33,10 @@ namespace Diplom.Services
         {
             return checkOut > checkIn;
         }
+
+        public static bool IsValidGuestCount(int guestCount, int capacity)
+        {
+            return guestCount > 0 && guestCount <= capacity;
+        }
     }
 }
