@@ -28,5 +28,10 @@ namespace Diplom.Services
         {
             return int.TryParse(input, out result) && result > 0 && result <= 10;
         }
+
+        public static bool IsValidDateRange(DateTime checkIn, DateTime checkOut)
+        {
+            return checkOut > checkIn;
+        }
     }
 }
