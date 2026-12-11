@@ -18,5 +18,10 @@ namespace Diplom.Services
         {
             return decimal.TryParse(input, out result) && result > 0;
         }
+
+        public static bool IsValidMaintenanceCost(string input, out decimal result)
+        {
+            return decimal.TryParse(input, out result) && result >= 0;
+        }
     }
 }
