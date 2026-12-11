@@ -23,5 +23,10 @@ namespace Diplom.Services
         {
             return decimal.TryParse(input, out result) && result >= 0;
         }
+
+        public static bool IsValidCapacity(string input, out int result)
+        {
+            return int.TryParse(input, out result) && result > 0 && result <= 10;
+        }
     }
 }
