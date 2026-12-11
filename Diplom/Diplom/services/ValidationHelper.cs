@@ -1,12 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Diplom.Services
 {
-    internal class ValidationHelper
+    public static class ValidationHelper
     {
+        public static bool IsValidDouble(string input, out double result)
+        {
+            return double.TryParse(input, out result) && result > 0;
+        }
     }
 }
