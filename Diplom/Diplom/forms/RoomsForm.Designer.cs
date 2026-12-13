@@ -26,6 +26,8 @@
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblFormTitle;
+        private System.Windows.Forms.TextBox txtSearch;
+        private System.Windows.Forms.Label lblSearch;
 
         protected override void Dispose(bool disposing)
         {
@@ -215,6 +217,17 @@
             this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.btnAdd);
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.txtSearch.BackColor = System.Drawing.Color.FromArgb(255, 248, 225);
+            this.txtSearch.Location = new System.Drawing.Point(20, 30);
+            this.txtSearch.Size = new System.Drawing.Size(200, 23);
+            this.txtSearch.TextChanged += new System.EventHandler(this.TxtSearch_TextChanged);
+            this.Controls.Add(this.txtSearch);
+            this.lblSearch = new System.Windows.Forms.Label();
+            this.lblSearch.AutoSize = true;
+            this.lblSearch.Location = new System.Drawing.Point(20, 10);
+            this.lblSearch.Text = "Поиск (номер или категория):";
+            this.Controls.Add(this.lblSearch);
             this.Controls.Add(this.dgvRooms);
             this.Controls.Add(this.pnlHeader);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
