@@ -47,8 +47,12 @@ namespace Diplom.Forms
 
         private void сменитьПользователяToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Вы уверены, что хотите выйти из аккаунта?", "Смена пользователя", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            var result = MessageBox.Show("Вы уверены, что хотите выйти из аккаунта?",
+                "Смена пользователя", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
             {
+                Logger.Log($"Выход из системы. Пользователь: {DataStore.CurrentUser?.Login}");
                 DataStore.CurrentUser = null;
                 Application.Restart();
             }
