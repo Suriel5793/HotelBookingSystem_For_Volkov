@@ -58,6 +58,7 @@ namespace Diplom.Forms
 
             dgvRooms.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             UpdateStatusLabel();
+            Application.DoEvents();
         }
 
         private void UpdateStatusLabel()
