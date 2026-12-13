@@ -20,6 +20,8 @@ namespace Diplom.Forms
             LoadData();
             SetEditMode(false);
 
+            this.FormClosing += new FormClosingEventHandler(this.RoomsForm_FormClosing);
+
             _toolTip = new ToolTip();
             _toolTip.SetToolTip(btnAdd, "Добавить новый номер");
             _toolTip.SetToolTip(btnEdit, "Редактировать выбранный номер");
