@@ -19,7 +19,11 @@ namespace Diplom.Forms
         {
             try
             {
-                if (!double.TryParse(txtLambda.Text, out double lambda) || lambda <= 0) { MessageBox.Show("Введите корректное значение λ", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                if (!ValidationHelper.IsValidDouble(txtLambda.Text, out double lambda))
+                {
+                    MessageBox.Show("Введите корректное значение λ", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 if (!double.TryParse(txtMu.Text, out double mu) || mu <= 0) { MessageBox.Show("Введите корректное значение μ", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
                 if (!int.TryParse(txtC.Text, out int c) || c <= 0) { MessageBox.Show("Введите корректное значение c", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
 
