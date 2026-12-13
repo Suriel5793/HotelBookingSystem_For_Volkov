@@ -254,6 +254,27 @@ namespace Diplom.Forms
             return DataStore.Rooms.FirstOrDefault(r => r.RoomId == roomId);
         }
 
+        private void TxtSearch_TextChanged(object sender, EventArgs e)
+        {
+            string search = txtSearch.Text.ToLower().Trim();
+
+            var filteredRooms = DataStore.Rooms.Where(r =>
+                r.RoomNumber.ToLower().Contains(search) ||
+                r.Category.ToLower().Contains(search)).ToList();
+
+            dgvRooms.DataSource = null;
+            dgvRooms.DataSource = filteredRooms.Select(r => new
+            {
+                r.RoomId,
+                r.RoomNumber,
+                r.Category,
+                r.BasePricePerNight,
+                r.MaintenanceCost,
+                r.Capacity,
+                r.Status
+            }).ToList();
+        }
+
         private void BtnClose_Click(object sender, EventArgs e)
         {
             this.Close();
