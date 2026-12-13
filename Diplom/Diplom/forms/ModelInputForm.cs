@@ -14,8 +14,8 @@ namespace Diplom.Forms
         {
             InitializeComponent();
             _calculator = new MmcCalculator();
-            this.AcceptButton = btnCalculate; // Enter = Рассчитать
-            this.CancelButton = btnClose;     // Esc = Закрыть
+            this.AcceptButton = btnCalculate;
+            this.CancelButton = btnClose;
         }
 
         public ModelInputForm()
@@ -23,7 +23,6 @@ namespace Diplom.Forms
             InitializeComponent();
             _calculator = new MmcCalculator();
 
-            // Настройка подсказок
             _toolTip = new ToolTip();
             _toolTip.SetToolTip(txtLambda, "Интенсивность бронирований (сколько заявок поступает в день)");
             _toolTip.SetToolTip(txtMu, "Интенсивность обслуживания (сколько номеров освобождается в день)");
@@ -72,8 +71,8 @@ namespace Diplom.Forms
             if (!result.IsStable)
             {
                 lblStabilityValue.Text = "⚠️ НЕСТАБИЛЬНА";
-                lblStabilityValue.ForeColor = System.Drawing.Color.FromArgb(220, 20, 60);
-                lblP0Value.Text = "—"; lblLValue.Text = "—"; lblWValue.Text = "—"; lblLqValue.Text = "—"; lblWqValue.Text = "—"; lblPRejectValue.Text = "—";
+                lblStabilityValue.ForeColor = System.Drawing.Color.Red;
+                lblRhoValue.ForeColor = System.Drawing.Color.Red;
                 return;
             }
 
