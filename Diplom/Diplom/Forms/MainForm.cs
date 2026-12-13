@@ -36,11 +36,11 @@ namespace Diplom.Forms
                 {
                     this.номераToolStripMenuItem.Enabled = false;
                     this.управлениеПользователямиToolStripMenuItem.Enabled = false;
-                    this.Text = $"Отель: Управление (Менеджер: {DataStore.CurrentUser.Login})";
+                    this.Text = $"Отель: Управление (Менеджер: {DataStore.CurrentUser.Login}) | {DateTime.Now:dd.MM.yyyy}";
                 }
                 else
                 {
-                    this.Text = $"Отель: Управление (Администратор: {DataStore.CurrentUser.Login})";
+                    this.Text = $"Отель: Управление (Администратор: {DataStore.CurrentUser.Login}) | {DateTime.Now:dd.MM.yyyy}";
                 }
             }
         }
