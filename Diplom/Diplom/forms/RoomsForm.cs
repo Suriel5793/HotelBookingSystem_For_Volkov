@@ -129,7 +129,7 @@ namespace Diplom.Forms
                 return;
             }
 
-            if (!int.TryParse(txtCapacity.Text, out int capacity) || capacity <= 0 || capacity > 10)
+            if (!ValidationHelper.IsValidCapacity(txtCapacity.Text, out int capacity))
             {
                 MessageBox.Show("Введите корректную вместимость (1-10)", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
