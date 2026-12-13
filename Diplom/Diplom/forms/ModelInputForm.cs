@@ -14,6 +14,8 @@ namespace Diplom.Forms
         {
             InitializeComponent();
             _calculator = new MmcCalculator();
+            this.AcceptButton = btnCalculate; // Enter = Рассчитать
+            this.CancelButton = btnClose;     // Esc = Закрыть
         }
 
         public ModelInputForm()
