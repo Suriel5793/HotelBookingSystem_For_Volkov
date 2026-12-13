@@ -24,7 +24,11 @@ namespace Diplom.Forms
                     MessageBox.Show("Введите корректное значение λ", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                if (!double.TryParse(txtMu.Text, out double mu) || mu <= 0) { MessageBox.Show("Введите корректное значение μ", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                if (!ValidationHelper.IsValidDouble(txtMu.Text, out double mu))
+                {
+                    MessageBox.Show("Введите корректное значение μ", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 if (!int.TryParse(txtC.Text, out int c) || c <= 0) { MessageBox.Show("Введите корректное значение c", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
 
                 var inputModel = new QueueModel { Lambda = lambda, Mu = mu, C = c };
