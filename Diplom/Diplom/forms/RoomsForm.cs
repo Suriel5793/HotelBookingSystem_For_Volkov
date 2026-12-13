@@ -123,7 +123,7 @@ namespace Diplom.Forms
                 return;
             }
 
-            if (!decimal.TryParse(txtMaintenanceCost.Text, out decimal maintCost) || maintCost < 0)
+            if (!ValidationHelper.IsValidMaintenanceCost(txtMaintenanceCost.Text, out decimal maintCost))
             {
                 MessageBox.Show("Введите корректные затраты (число >= 0)", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
