@@ -11,6 +11,7 @@ namespace Diplom.Forms
         private DatabaseService _db;
         private bool _isEditing = false;
         private int _currentEditId = -1;
+        private ToolTip _toolTip;
 
         public RoomsForm()
         {
@@ -18,6 +19,14 @@ namespace Diplom.Forms
             _db = new DatabaseService();
             LoadData();
             SetEditMode(false);
+
+            _toolTip = new ToolTip();
+            _toolTip.SetToolTip(btnAdd, "Добавить новый номер");
+            _toolTip.SetToolTip(btnEdit, "Редактировать выбранный номер");
+            _toolTip.SetToolTip(btnDelete, "Удалить выбранный номер");
+            _toolTip.SetToolTip(txtRoomNumber, "Введите номер комнаты (например, 101)");
+            _toolTip.SetToolTip(txtPrice, "Стоимость одной ночи в рублях");
+            _toolTip.SetToolTip(txtMaintenanceCost, "Затраты на уборку и коммунальные услуги в сутки");
         }
 
         private void LoadData()
