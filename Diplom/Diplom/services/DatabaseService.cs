@@ -210,30 +210,37 @@ CREATE TRIGGER update_bookings_updated_at
         public List<HotelRoom> GetAllRooms()
         {
             var rooms = new List<HotelRoom>();
-            string sql = "SELECT room_id, category, room_number, base_price_per_night, capacity, status, maintenance_cost, created_at, updated_at FROM Hotel_Rooms";
-
-            using (var conn = new NpgsqlConnection(DbConnectionString))
+            try
             {
-                conn.Open();
-                using (var cmd = new NpgsqlCommand(sql, conn))
-                using (var reader = cmd.ExecuteReader())
+                string sql = "SELECT room_id, category, room_number, base_price_per_night, capacity, status, maintenance_cost, created_at, updated_at FROM Hotel_Rooms";
+
+                using (var conn = new NpgsqlConnection(DbConnectionString))
                 {
-                    while (reader.Read())
+                    conn.Open();
+                    using (var cmd = new NpgsqlCommand(sql, conn))
+                    using (var reader = cmd.ExecuteReader())
                     {
-                        rooms.Add(new HotelRoom
+                        while (reader.Read())
                         {
-                            RoomId = reader.GetInt32(0),
-                            Category = reader.GetString(1),
-                            RoomNumber = reader.GetString(2),
-                            BasePricePerNight = reader.GetDecimal(3),
-                            Capacity = reader.GetInt32(4),
-                            Status = reader.GetString(5),
-                            MaintenanceCost = reader.GetDecimal(6),
-                            CreatedAt = reader.GetDateTime(7),
-                            UpdatedAt = reader.GetDateTime(8)
-                        });
+                            rooms.Add(new HotelRoom
+                            {
+                                RoomId = reader.GetInt32(0),
+                                Category = reader.GetString(1),
+                                RoomNumber = reader.GetString(2),
+                                BasePricePerNight = reader.GetDecimal(3),
+                                Capacity = reader.GetInt32(4),
+                                Status = reader.GetString(5),
+                                MaintenanceCost = reader.GetDecimal(6),
+                                CreatedAt = reader.GetDateTime(7),
+                                UpdatedAt = reader.GetDateTime(8)
+                            });
+                        }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки номеров: {ex.Message}", "Ошибка БД", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             return rooms;
         }
