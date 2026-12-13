@@ -13,6 +13,8 @@ namespace Diplom.Forms
         {
             InitializeComponent();
             _db = new DatabaseService();
+            this.AcceptButton = btnLogin;
+            this.CancelButton = btnExit;
         }
 
         private void BtnLogin_Click(object sender, EventArgs e)
