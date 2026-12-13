@@ -20,7 +20,7 @@ namespace Diplom.Forms
             string login = txtLogin.Text.Trim();
             string password = txtPassword.Text;
 
-            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            if (!ValidationHelper.IsValidString(login) || !ValidationHelper.IsValidString(password))
             {
                 MessageBox.Show("Введите логин и пароль", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
