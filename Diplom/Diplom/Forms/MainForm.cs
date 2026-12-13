@@ -6,9 +6,12 @@ namespace Diplom.Forms
 {
     public partial class MainForm : Form
     {
+        private ToolTip _toolTip;
         public MainForm()
         {
             InitializeComponent();
+            _toolTip = new ToolTip();
+            _toolTip.SetToolTip(menuStrip1, "Главное меню системы управления отелем");
         }
 
         private void расчётПоказателейToolStripMenuItem_Click(object sender, EventArgs e) => new ModelInputForm().ShowDialog();
