@@ -60,7 +60,18 @@ namespace Diplom.Forms
 
         private void оПрограммеToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Дипломная работа\nТема: Разработка информационной системы для управления бронированием\nМодель: M/M/c\n© 2026", "О программе");
+            MessageBox.Show(
+                "Информационная система управления бронированием гостиничных номеров\n\n" +
+                "Версия: 1.0\n" +
+                "Модель: M/M/c (теория массового обслуживания)\n" +
+                "Технологии: C# WinForms, PostgreSQL, OxyPlot, ClosedXML\n\n" +
+                "Функции:\n" +
+                "• Расчет показателей СМО\n" +
+                "• Управление номерами и бронями\n" +
+                "• Прогнозирование и рекомендации\n" +
+                "• Экспорт в Excel\n\n" +
+                "© 2026",
+                "О программе", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
