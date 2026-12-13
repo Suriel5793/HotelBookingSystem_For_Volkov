@@ -8,11 +8,27 @@ namespace Diplom.Forms
     public partial class ModelInputForm : Form
     {
         private readonly MmcCalculator _calculator;
+        private ToolTip _toolTip;
 
         public ModelInputForm()
         {
             InitializeComponent();
             _calculator = new MmcCalculator();
+        }
+
+        public ModelInputForm()
+        {
+            InitializeComponent();
+            _calculator = new MmcCalculator();
+
+            // Настройка подсказок
+            _toolTip = new ToolTip();
+            _toolTip.SetToolTip(txtLambda, "Интенсивность бронирований (сколько заявок поступает в день)");
+            _toolTip.SetToolTip(txtMu, "Интенсивность обслуживания (сколько номеров освобождается в день)");
+            _toolTip.SetToolTip(txtC, "Количество номеров в отеле (каналов обслуживания)");
+            _toolTip.SetToolTip(btnCalculate, "Запустить расчёт показателей модели M/M/c");
+            _toolTip.SetToolTip(btnClear, "Очистить все поля");
+            _toolTip.SetToolTip(btnHelp, "Открыть окно со справкой по переменным");
         }
 
         private void BtnCalculate_Click(object sender, EventArgs e)
