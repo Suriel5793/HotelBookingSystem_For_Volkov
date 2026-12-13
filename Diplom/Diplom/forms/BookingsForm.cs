@@ -1,8 +1,9 @@
-﻿using System;
+﻿using Diplom.Models;
+using Diplom.Services;
+using System;
 using System.Linq;
 using System.Windows.Forms;
-using Diplom.Models;
-using Diplom.Services;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Diplom.Forms
 {
@@ -17,6 +18,11 @@ namespace Diplom.Forms
             InitializeComponent();
             _db = new DatabaseService();
             LoadData();
+            _toolTip = new ToolTip();
+            _toolTip.SetToolTip(cmbRoomId, "Выберите номер для бронирования");
+            _toolTip.SetToolTip(dtpCheckIn, "Дата заезда гостя");
+            _toolTip.SetToolTip(dtpCheckOut, "Дата выезда гостя");
+            _toolTip.SetToolTip(btnExport, "Выгрузить список броней в Excel");
         }
 
         private void LoadData()
