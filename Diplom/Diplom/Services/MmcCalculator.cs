@@ -5,6 +5,9 @@ namespace Diplom.Services
 {
     public class MmcCalculator
     {
+        /// <summary>
+        /// Расчет показателей модели M/M/c по формулам Эрланга
+        /// </summary>
         public QueueModel Calculate(QueueModel input)
         {
             var result = new QueueModel
@@ -18,9 +21,13 @@ namespace Diplom.Services
             double mu = input.Mu;
             int c = input.C;
 
+            // Приведенная интенсивность нагрузки (эрланги)
             double a = lambda / mu;
+
+            // Коэффициент загрузки системы
             result.Rho = lambda / (c * mu);
 
+            // Проверка стабильности (если rho >= 1, очередь растет бесконечно)
             if (result.Rho >= 1)
             {
                 result.IsStable = false;
@@ -35,6 +42,7 @@ namespace Diplom.Services
 
             result.IsStable = true;
 
+            // Расчет P0 через сумму ряда (используем логарифмы для избежания переполнения)
             double sumSeries = 0;
             for (int n = 0; n < c; n++)
             {
@@ -45,15 +53,21 @@ namespace Diplom.Services
 
             result.P0 = 1.0 / (sumSeries + lastTerm);
 
+            // Вероятность отказа (формула Эрланга C)
             double C_erlang = lastTerm * result.P0;
             result.P_reject = C_erlang;
 
+            // Средняя длина очереди
             result.Lq = C_erlang * result.Rho / (1 - result.Rho);
 
+            // Среднее число заявок в системе
             result.L = result.Lq + a;
+
+            // Среднее время в очереди и в системе
             result.Wq = (lambda > 0) ? result.Lq / lambda : 0;
             result.W = (lambda > 0) ? result.L / lambda : 0;
 
+            // Округление для красивого вывода
             result.Rho = Math.Round(result.Rho, 6);
             result.P0 = Math.Round(result.P0, 6);
             result.L = Math.Round(result.L, 6);
