@@ -117,7 +117,7 @@ namespace Diplom.Forms
                 return;
             }
 
-            if (!decimal.TryParse(txtPrice.Text, out decimal price) || price <= 0)
+            if (!ValidationHelper.IsValidPrice(txtPrice.Text, out decimal price))
             {
                 MessageBox.Show("Введите корректную цену (число > 0)", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
