@@ -18,6 +18,7 @@ namespace Diplom.Forms
             InitializeComponent();
             _db = new DatabaseService();
             LoadData();
+            this.FormClosing += new FormClosingEventHandler(this.BookingsForm_FormClosing);
             _toolTip = new ToolTip();
             _toolTip.SetToolTip(cmbRoomId, "Выберите номер для бронирования");
             _toolTip.SetToolTip(dtpCheckIn, "Дата заезда гостя");
