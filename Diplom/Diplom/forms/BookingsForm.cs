@@ -118,7 +118,7 @@ namespace Diplom.Forms
             string status = cmbBookingStatus.SelectedItem?.ToString() ?? "подтверждено";
             string notes = txtNotes.Text;
 
-            if (checkOut <= checkIn)
+            if (!ValidationHelper.IsValidDateRange(checkIn, checkOut))
             {
                 MessageBox.Show("Дата выезда должна быть позже даты заезда", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
