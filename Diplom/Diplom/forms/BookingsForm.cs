@@ -316,5 +316,14 @@ namespace Diplom.Forms
             cmbBookingSource.SelectedIndex = 0;
             cmbBookingStatus.SelectedIndex = 0;
         }
+
+        private void BookingsForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                var result = MessageBox.Show("Вы уверены, что хотите закрыть окно?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (result == DialogResult.No) e.Cancel = true;
+            }
+        }
     }
 }
