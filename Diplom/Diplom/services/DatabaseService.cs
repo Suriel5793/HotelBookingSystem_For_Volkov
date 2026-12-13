@@ -476,27 +476,34 @@ CREATE TRIGGER update_bookings_updated_at
         public List<ExternalFactor> GetAllFactors()
         {
             var factors = new List<ExternalFactor>();
-            string sql = "SELECT factor_id, type, date, value, impact_coefficient, description FROM External_Factors ORDER BY date DESC";
-
-            using (var conn = new NpgsqlConnection(DbConnectionString))
+            try
             {
-                conn.Open();
-                using (var cmd = new NpgsqlCommand(sql, conn))
-                using (var reader = cmd.ExecuteReader())
+                string sql = "SELECT factor_id, type, date, value, impact_coefficient, description FROM External_Factors ORDER BY date DESC";
+
+                using (var conn = new NpgsqlConnection(DbConnectionString))
                 {
-                    while (reader.Read())
+                    conn.Open();
+                    using (var cmd = new NpgsqlCommand(sql, conn))
+                    using (var reader = cmd.ExecuteReader())
                     {
-                        factors.Add(new ExternalFactor
+                        while (reader.Read())
                         {
-                            FactorId = reader.GetInt32(0),
-                            Type = reader.GetString(1),
-                            Date = reader.GetDateTime(2),
-                            Value = reader.GetString(3),
-                            ImpactCoefficient = reader.GetDecimal(4),
-                            Description = reader.IsDBNull(5) ? "" : reader.GetString(5)
-                        });
+                            factors.Add(new ExternalFactor
+                            {
+                                FactorId = reader.GetInt32(0),
+                                Type = reader.GetString(1),
+                                Date = reader.GetDateTime(2),
+                                Value = reader.GetString(3),
+                                ImpactCoefficient = reader.GetDecimal(4),
+                                Description = reader.IsDBNull(5) ? "" : reader.GetString(5)
+                            });
+                        }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка загрузки факторов: {ex.Message}", "Ошибка БД", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             return factors;
         }
