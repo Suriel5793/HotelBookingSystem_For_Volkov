@@ -61,8 +61,10 @@ namespace Diplom.Forms
 
         private void LoadForecast()
         {
-            lblCurrentParams.Text = $"λ = {_adjustedLambda:F2} (факторы: {_factorsImpact:F2}×, отмены: {_cancelRate * 100:F1}%, сезон: {_seasonalityImpact:F2}×), μ = {_realMu:F2}, c = {_realC}";
-
+            lblCurrentParams.Text = $"λ = {_adjustedLambda:F2} (факторы: {_factorsImpact:F2}×, " +
+                                    $"отмены: {_cancelRate * 100:F1}%, " +
+                                    $"сезон: {_seasonalityImpact:F2}×), " +
+                                    $"μ = {_realMu:F2}, c = {_realC}";
             var input = new QueueModel { Lambda = _adjustedLambda, Mu = _realMu, C = _realC };
             var result = _calculator.Calculate(input);
 
