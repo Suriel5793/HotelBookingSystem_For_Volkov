@@ -148,6 +148,17 @@ namespace Diplom.Forms
 
             string status = cmbStatus.SelectedItem?.ToString() ?? "свободен";
 
+            bool isDuplicate = DataStore.Rooms.Any(r =>
+                r.RoomNumber == txtRoomNumber.Text &&
+                r.RoomId != _currentEditId);
+
+            if (isDuplicate)
+            {
+                MessageBox.Show($"Номер {txtRoomNumber.Text} уже существует в системе",
+                    "Дубликат", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (_isEditing)
             {
                 var room = DataStore.Rooms.FirstOrDefault(r => r.RoomId == _currentEditId);
