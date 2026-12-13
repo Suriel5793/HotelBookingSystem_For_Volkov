@@ -1,7 +1,8 @@
-﻿using System;
+﻿using Diplom.Models;
+using Diplom.Services;
+using System;
 using System.Linq;
 using System.Windows.Forms;
-using Diplom.Services;
 
 namespace Diplom.Forms
 {
@@ -69,6 +70,12 @@ namespace Diplom.Forms
             if (login == "admin")
             {
                 MessageBox.Show("Нельзя удалить главного администратора", "Запрещено", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (login == DataStore.CurrentUser.Login)
+            {
+                MessageBox.Show("Вы не можете удалить самого себя", "Запрещено", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
