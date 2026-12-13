@@ -131,6 +131,15 @@ namespace Diplom.Forms
                 return;
             }
 
+            var roomForCheck = DataStore.Rooms.FirstOrDefault(r => r.RoomId == roomId);
+            if (roomForCheck != null && guestCount > roomForCheck.Capacity)
+            {
+                MessageBox.Show($"Номер {roomForCheck.RoomNumber} вмещает только {roomForCheck.Capacity} гостей, " +
+                                $"а вы указали {guestCount}", "Ошибка вместимости",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             bool hasConflict = DataStore.Bookings.Any(b =>
                 b.RoomId == roomId &&
                 b.BookingId != _currentEditId &&
