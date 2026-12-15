@@ -14,6 +14,7 @@ namespace Diplom
         [STAThread]
         static void Main()
         {
+            Logger.Log("Программа запущена");
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new Form1());
