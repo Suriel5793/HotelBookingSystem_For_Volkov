@@ -4,6 +4,11 @@ namespace Diplom.Services
 {
     public static class ValidationHelper
     {
+        public static bool IsValidString(string value)
+        {
+            return !string.IsNullOrWhiteSpace(value);
+        }
+
         public static bool IsValidDouble(string input, out double result)
         {
             return double.TryParse(input, out result) && result > 0;

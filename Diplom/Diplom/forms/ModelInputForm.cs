@@ -14,14 +14,10 @@ namespace Diplom.Forms
         {
             InitializeComponent();
             _calculator = new MmcCalculator();
+
             this.AcceptButton = btnCalculate;
             this.CancelButton = btnClose;
-        }
-
-        public ModelInputForm()
-        {
-            InitializeComponent();
-            _calculator = new MmcCalculator();
+            this.FormClosing += new FormClosingEventHandler(this.ModelInputForm_FormClosing);
 
             _toolTip = new ToolTip();
             _toolTip.SetToolTip(txtLambda, "Интенсивность бронирований (сколько заявок поступает в день)");
@@ -46,7 +42,11 @@ namespace Diplom.Forms
                     MessageBox.Show("Введите корректное значение μ", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                if (!int.TryParse(txtC.Text, out int c) || c <= 0) { MessageBox.Show("Введите корректное значение c", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+                if (!int.TryParse(txtC.Text, out int c) || c <= 0)
+                {
+                    MessageBox.Show("Введите корректное значение c", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 var inputModel = new QueueModel { Lambda = lambda, Mu = mu, C = c };
                 var result = _calculator.Calculate(inputModel);
@@ -89,23 +89,38 @@ namespace Diplom.Forms
 
         private void BtnClear_Click(object sender, EventArgs e)
         {
-            txtLambda.Clear(); txtMu.Clear(); txtC.Clear();
-            lblRhoValue.Text = "—"; lblStabilityValue.Text = "—"; lblP0Value.Text = "—"; lblLValue.Text = "—"; lblWValue.Text = "—"; lblLqValue.Text = "—"; lblWqValue.Text = "—"; lblPRejectValue.Text = "—";
+            txtLambda.Clear();
+            txtMu.Clear();
+            txtC.Clear();
+            lblRhoValue.Text = "—";
+            lblStabilityValue.Text = "—";
+            lblP0Value.Text = "—";
+            lblLValue.Text = "—";
+            lblWValue.Text = "—";
+            lblLqValue.Text = "—";
+            lblWqValue.Text = "—";
+            lblPRejectValue.Text = "—";
             txtLambda.Focus();
         }
 
         private void BtnHelp_Click(object sender, EventArgs e)
         {
-            var helpForm = new HelpForm();
-            helpForm.ShowDialog();
+            MessageBox.Show(
+                "Справка по переменным модели M/M/c:\n\n" +
+                "λ (лямбда) — интенсивность бронирований (сколько заявок поступает в день).\n" +
+                "μ (мю) — интенсивность обслуживания (сколько номеров освобождается в день).\n" +
+                "c — количество номеров в отеле (каналов обслуживания).\n\n" +
+                "ρ (ро) = λ / (c * μ) — коэффициент загрузки.\n" +
+                "Если ρ ≥ 1 — система нестабильна (очередь растёт бесконечно).",
+                "Справка по модели",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
         }
 
         private void BtnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-        this.FormClosing += new FormClosingEventHandler(this.ModelInputForm_FormClosing);
 
         private void ModelInputForm_FormClosing(object sender, FormClosingEventArgs e)
         {

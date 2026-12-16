@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using Diplom.Models;
+using Diplom.Services;
 
 namespace Diplom.Forms
 {

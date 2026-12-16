@@ -3,7 +3,6 @@ using Diplom.Services;
 using System;
 using System.Linq;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Diplom.Forms
 {
@@ -12,6 +11,7 @@ namespace Diplom.Forms
         private DatabaseService _db;
         private bool _isEditing = false;
         private int _currentEditId = -1;
+        private ToolTip _toolTip;
 
         public BookingsForm()
         {
@@ -249,6 +249,7 @@ namespace Diplom.Forms
                 LoadData();
             }
         }
+
         private void BtnExport_Click(object sender, EventArgs e)
         {
             using (SaveFileDialog sfd = new SaveFileDialog())
@@ -271,6 +272,7 @@ namespace Diplom.Forms
                 }
             }
         }
+
         private Booking GetSelectedBooking()
         {
             if (dgvBookings.CurrentRow == null) return null;

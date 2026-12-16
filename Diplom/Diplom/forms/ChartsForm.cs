@@ -142,5 +142,42 @@ namespace Diplom.Forms
             model.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Title = "Время в системе W (часы)", Minimum = 0, Maximum = axisMax });
             plotWvsLambda.Model = model;
         }
+
+        private void PlotProfitVsC()
+        {
+            int minStableC = (int)Math.Ceiling(_realLambda / _realMu) + 1;
+            int startC = Math.Max(1, minStableC - 10);
+            int endC = minStableC + 50;
+
+            var model = new PlotModel { Title = "Ожидаемая прибыль в зависимости от количества номеров", Background = OxyColor.FromRgb(253, 245, 230) };
+            var series = new LineSeries { Title = "Прибыль(c), руб./день", MarkerType = MarkerType.Circle, MarkerSize = 4, MarkerFill = OxyColor.FromRgb(34, 139, 34), StrokeThickness = 3, Color = OxyColor.FromRgb(34, 139, 34), InterpolationAlgorithm = InterpolationAlgorithms.CanonicalSpline };
+
+            for (int c = startC; c <= endC; c++)
+            {
+                double rho = _realLambda / (c * _realMu);
+                if (rho >= 1) continue;
+                var input = new QueueModel { Lambda = _realLambda, Mu = _realMu, C = c };
+                var result = _calculator.Calculate(input);
+
+                double servedPerDay = _realLambda * (1.0 - result.P_reject);
+                double revenue = servedPerDay * (double)_avgPrice;
+                double cost = c * (double)_avgCost;
+                double profit = revenue - cost;
+
+                series.Points.Add(new DataPoint(c, profit));
+            }
+            model.Series.Add(series);
+
+            model.Annotations.Add(new LineAnnotation { Type = LineAnnotationType.Vertical, X = _realC, Color = OxyColors.IndianRed, LineStyle = LineStyle.Dash, StrokeThickness = 2, Text = $"Текущее c = {_realC}", TextHorizontalAlignment = OxyPlot.HorizontalAlignment.Right });
+
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Bottom, Title = "Количество номеров (c)", Minimum = startC, Maximum = endC });
+            model.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Title = "Прибыль (руб./день)", Minimum = 0 });
+            plotProfitVsC.Model = model;
+        }
+
+        private void BtnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
